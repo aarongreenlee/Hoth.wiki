@@ -72,7 +72,7 @@ If you take the path of using the `HothReportUI.cfc` you will definitely want to
 ### Editing the Hoth Configuration Object
 The Hoth Configuration Object is unique for each application. In fact, it can be unique to each environment if your application code supports multiple environments.
 
-`
+```
 // Begin Example
 component
 	implements	= 'Hoth.object.iHothConfig'
@@ -128,14 +128,15 @@ component
 	setGlobalDatabasePath(path='/logs/hoth/');
 }
 // End Example
-`
+```
 
 ### Implementing Hoth within a ColdFusion Application
 Once you have completed the steps outlined above you can simply add the two highlighted lines to begin
 tracking Hoth exceptions. The provided code assumes you have placed your `HothConfig.cfc ` in a `/config` directory within your application.
 
+```
 **Simple Application.cfc Implementation Example**
-`
+
 <!--- ColdFusion Application.cfc OnError Method --->
 <cffunction name="OnError" returnType="void" output="true">
 	<cfargument name="Except" required=true />
@@ -149,10 +150,10 @@ tracking Hoth exceptions. The provided code assumes you have placed your `HothCo
 		
 	<cfreturn />
 </cffunction>
-`
+```
 
 **Recommended Application.cfc Implementation**
-`
+```
 <cffunction name="onRequestStart" returnType="boolean" output="true">
 	<cfargument name="targetPage" type="string" required="true" />
 	<cfscript>
@@ -186,12 +187,12 @@ tracking Hoth exceptions. The provided code assumes you have placed your `HothCo
 		
 	</cfscript>
 </cffunction>
-`
+```
 
 ### Implementing Hoth within a ColdFusion/ColdBox Application
 In addition to adding Hoth to your Application.cfc you can also add Hoth to your ColdBox Exception Handler. This will help you track exceptions caught by the ColdBox Framework.
 
-`
+```
 component {
 	public void function preHandler(required Event)
 	{
@@ -244,12 +245,12 @@ component {
 		return;
 	}
 }
-`
+```
 
 ### Using Hoth with Graceful Exceptions
 Sometimes, we have a reason to suspect an error may occur in a specific area of your application. Hoth is great at watching "high risk" areas and reporting when these expected exceptions occur. For example, what if you wanted to know how many times your Twitter API is failing? If you are talking to Twitter you probably already have graceful error handling for this area of your application. Hoth can complement your application and report errors you throw--or--errors you trap.
 
-`
+```
 <cftry>
 	<cfinvoke webservice="#webservice#" method="createAccount" returnvariable="local.result">
 		<cfinvokeargument name="email" value="#User.getEmail()#">
@@ -270,7 +271,7 @@ Sometimes, we have a reason to suspect an error may occur in a specific area of 
 		</cfcatch>
 	</cfcatch>
 </cftry>
-`
+```
 
 ### Accessing Hoth's Data
 You can simply view the contents of the logs stored in the exceptions and incidents directory. Or, you can access Hoth through a UI. How you integrate the Hoth UI into your application is really up to you. I'll show you how I have implemented the reporting within my applications. These applications are ColdBox applications; however, the CFML is the same anywhere.
@@ -278,9 +279,9 @@ You can simply view the contents of the logs stored in the exceptions and incide
 **Important!**
 Currently, the report UI expects SES links in the following format: `http://foo.bar.com/Hoth/report/exception/{id}`. Hoth was implemented within a ColdBox application; however, this should be easy to setup with any framework. The next update of Hoth will allow you to configure your URIs within the `HothConfig.cfc`.
 
-
+```
 **Simple Reporting CFC Example**
-`
+
 // This CFC offers no protection--thus, anyone can access this.
 // You can implement this by renaming the CFC with a UUID--that can secure
 // this through obscurity. But, I prefer the approach shown in the ColdBox
@@ -341,10 +342,11 @@ component {
 		return local.HothReporter.delete(arguments.exception);
 	}
 }
-`
+```
 
+```
 **Simple Reporting Example for ColdBox**
-`
+
 component {
 	public void function preHandler(required Event)
 	{
@@ -397,7 +399,7 @@ component {
 		return;
 	}
 }
-`
+```
 
 
 ### What's next for Hoth?
